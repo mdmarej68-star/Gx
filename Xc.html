@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FREE FIRE TOP UP BD</title>
+<style>
+  :root {
+    --bg: #090b10;
+    --panel: #141923;
+    --red: #ff3434;
+    --gold: #ffbd45;
+    --muted: #aab3c2;
+    --line: #293140;
+    --ok: #22c55e;
+    --danger: #ef4444;
+    --support: #2f9e77;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+  body { background: var(--bg); color: #f7f8fb; padding-bottom: 50px; }
+  header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 850px;
+    margin: auto;
+  }
+  .logo { font-weight: 900; font-size: 22px; }
+  .logo span { color: var(--gold); }
+
+  .profile-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: #182030;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .profile-btn:hover {
+    border-color: var(--gold);
+    background: #212b40;
+  }
+
+  .wrap { max-width: 850px; margin: auto; padding: 16px; }
+  .notice {
+    background: #241719;
+    border: 1px solid #693035;
+    border-radius: 10px;
+    padding: 11px;
+    color: #ffd5d5;
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+  h2 { font-size: 17px; margin: 18px 0 10px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 9px; }
+  .pkg {
+    background: #161c28;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 13px;
+    text-align: left;
+    color: #fff;
+    cursor: pointer;
+  }
+  .pkg.selected { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+  .price { color: var(--gold); font-weight: bold; margin-top: 5px; }
+  .box {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 18px;
+  }
+  label { display: block; font-size: 13px; color: #dce2ec; margin: 11px 0 5px; }
+  input, select {
+    width: 100%;
+    padding: 11px;
+    border-radius: 9px;
+    border: 1px solid #364052;
+    background: #0c1119;
+    color: #fff;
+    font-size: 14px;
+  }
+  .btn {
+    width: 100%;
+    border: 0;
+    border-radius: 10px;
+    padding: 13px;
+    background: linear-gradient(90deg, #ff3434, #ff6b37);
+    color: #fff;
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 14px;
+    cursor: pointer;
+  }
+  .btn-gold {
+    background: var(--gold);
+    color: #000;
+  }
+  .summary {
+    display: none;
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 10px;
+    background: #10251c;
+    border: 1px solid #286344;
+    font-size: 14px;
+    font-weight: bold;
+    color: #86efac;
+  }
+
+  /* প্রোফাইল পেজ স্টাইল */
+  #profileView, #adminView { display: none; }
+  .profile-card {
+    max-width: 460px;
+    margin: 12px auto;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .menu-item-btn {
+    width: 100%;
+    background: #101622;
+    border: 1px solid var(--line);
+    color: #f7f8fb;
+    padding: 14px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .menu-item-btn:hover, .menu-item-btn.active {
+    border-color: var(--gold);
+    background: #192233;
+  }
+  .menu-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .support-btn {
+    width: 100%;
+    margin-top: 16px;
+    padding: 14px;
+    border: none;
+    border-radius: 999px;
+    background: var(--support);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .sub-panel {
+    margin-top: 16px;
+    background: #0e131d;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .back-link {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--gold);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 12px;
+  }
+
+  /* অ্যাডমিন প্যানেল স্টাইল */
+  .lockscreen { max-width: 400px; margin: 20px auto; }
+  .dashboard { display: none; }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .row:last-child { border-bottom: none; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-sm {
+    padding: 6px 10px;
+    font-size: 12px;
+    border-radius: 7px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    background: var(--gold);
+    color: #000;
+  }
+  .btn-ok { background: var(--ok); color: #000; }
+  .btn-del { background: var(--danger); color: #fff; }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #1e293b;
+    color: #e2e8f0;
+    margin-left: 6px;
+  }
+  .badge.completed { background: #14532d; color: #86efac; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .wallet-balance {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--gold);
+    margin: 8px 0;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">FREE FIRE <span>TOP UP BD</span></div>
+
+  <button type="button" class="profile-btn" id="profileBtn" aria-label="Open Profile Page">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+      <circle cx="12" cy="7" r="4"></circle>
+    </svg>
+  </button>
+</header>
+
+<!-- মূল ওয়েবসাইট (Store View) -->
+<main class="wrap" id="storeView">
+  <div class="notice" id="noticeText">🔥 প্যাকেজ সিলেক্ট করে Player ID ও TrxID দিয়ে অর্ডার দিন।</div>
+  <h2>💎 Diamond & Membership Package</h2>
+  <div class="grid" id="pkgGrid"></div>
+
+  <div class="box">
+    <h2 style="margin-top:0">অর্ডার ফর্ম</h2>
+    <label for="playerId">Player ID</label>
+    <input id="playerId" inputmode="numeric" placeholder="আপনার Player ID">
+
+    <label for="selectedPkg">নির্বাচিত প্যাকেজ</label>
+    <input id="selectedPkg" readonly placeholder="উপর থেকে সিলেক্ট করুন">
+
+    <label for="payMethod">পেমেন্ট পদ্ধতি (bKash নম্বর: <span id="payNumShow" style="color:#ffbd45">01700-000000</span>)</label>
+    <select id="payMethod">
+      <option value="bKash">bKash</option>
+    </select>
+
+    <label for="senderNum">সেন্ডার নম্বর</label>
+    <input id="senderNum" inputmode="tel" placeholder="01XXXXXXXXX">
+
+    <label for="trxId">Transaction ID (TrxID)</label>
+    <input id="trxId" placeholder="TrxID লিখুন">
+
+    <button class="btn" id="submitOrder" type="button">অর্ডার কনফার্ম করুন</button>
+    <div class="summary" id="orderSummary"></div>
+  </div>
+</main>
+
+<!-- প্রোফাইল পেজ (Profile View) -->
+<section class="wrap" id="profileView">
+  <div class="profile-card">
+    <button type="button" class="back-link" id="backFromProfileBtn">← ওয়েবসাইটে ফিরুন</button>
+
+    <div class="menu-list">
+      <button type="button" class="menu-item-btn" id="tabMyProfile">
+        <span class="menu-left">
+          <span>👤</span>
+          <span>My Profile</span>
+        </span>
+        <span>›</span>
+      </button>
+
+      <button type="button" class="menu-item-btn" id="tabMyOrders">
+        <span class="menu-left">
+          <span>🛒</span>
+          <span>My Orders</span>
+        </span>
+        <span>›</span>
+      </button>
+
+      <button type="button" class="menu-item-btn" id="tabMyWallet">
+        <span class="menu-left">
+          <span>💳</span>
+          <span>My Wallet</span>
+        </span>
+        <span>›</span>
+      </button>
+
+      <button type="button" class="menu-item-btn" id="tabAddWallet">
+        <span class="menu-left">
+          <span>⇄</span>
+          <span>Add Wallet</span>
+        </span>
+        <span>›</span>
+      </button>
+
+      <button type="button" class="menu-item-btn" id="tabAdminAccess">
+        <span class="menu-left">
+          <span>🛡️</span>
+          <span>Admin Panel</span>
+        </span>
+        <span>›</span>
+      </button>
+    </div>
+
+    <button type="button" class="support-btn" id="supportBtn">
+      <span>🎧</span>
+      <span>Support</span>
+    </button>
+
+    <!-- প্রোফাইল সেকশনগুলোর কনটেন্ট বক্স -->
+    <div class="sub-panel" id="profileContentBox"></div>
+  </div>
+</section>
+
+<!-- অ্যাডমিন প্যানেল (Admin View) -->
+<section class="wrap" id="adminView">
+  <button type="button" class="back-link" id="backFromAdminBtn">← প্রোফাইলে ফিরুন</button>
+
+  <!-- লগইন স্ক্রিন -->
+  <div id="lockscreen" class="box lockscreen">
+    <h2 style="margin-top:0; color:var(--gold)">Admin Login</h2>
+    <label for="loginPass">পাসওয়ার্ড (ডিফল্ট: admin123)</label>
+    <input type="password" id="loginPass" placeholder="পাসওয়ার্ড লিখুন">
+    <button type="button" class="btn btn-gold" id="unlockBtn">লগইন করুন</button>
+  </div>
+
+  <!-- ড্যাশবোর্ড -->
+  <div id="dashboard" class="dashboard">
+    <!-- নতুন প্যাকেজ যুক্ত করুন -->
+    <div class="box">
+      <h2 style="margin-top:0; color:var(--gold)">নতুন প্যাকেজ যুক্ত করুন</h2>
+      <label for="newPkgName">প্যাকেজের নাম</label>
+      <input type="text" id="newPkgName" placeholder="যেমন: 115 Diamond">
+
+      <label for="newPkgPrice">মূল্য (টাকা)</label>
+      <input type="number" id="newPkgPrice" placeholder="যেমন: 85">
+
+      <button type="button" class="btn btn-gold" id="addPkgBtn">প্যাকেজ যোগ করুন</button>
+    </div>
+
+    <!-- পেমেন্ট ও সিকিউরিটি সেটিংস -->
+    <div class="box">
+      <h2 style="margin-top:0; color:var(--gold)">পেমেন্ট ও সিকিউরিটি সেটিংস</h2>
+      <label for="adminBkashNum">bKash নম্বর</label>
+      <input type="text" id="adminBkashNum" placeholder="01XXXXXXXXX">
+
+      <label for="newAdminPass">নতুন অ্যাডমিন পাসওয়ার্ড (ঐচ্ছিক)</label>
+      <input type="password" id="newAdminPass" placeholder="নতুন পাসওয়ার্ড লিখুন">
+
+      <button type="button" class="btn btn-gold" id="saveCfgBtn">সেটিংস সেভ করুন</button>
+    </div>
+
+    <!-- প্যাকেজ তালিকা -->
+    <div class="box">
+      <h2 style="margin-top:0; color:var(--gold)">প্যাকেজ তালিকা</h2>
+      <div id="adminPkgList"></div>
+    </div>
+
+    <!-- অর্ডার তালিকা -->
+    <div class="box">
+      <h2 style="margin-top:0; color:var(--gold)">অর্ডার তালিকা</h2>
+      <div id="adminOrderList"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  /** @typedef {{ n: string, p: number }} PkgItem */
+  /** @typedef {{ uid: string, pkg: string, p: number, pay: string, snd: string, trx: string, st: string }} OrderItem */
+  /** @typedef {{ num: string, pass: string }} CfgItem */
+  /** @typedef {{ name: string, phone: string, ffUid: string }} UserProfile */
+
+  const K = {
+    pkg: 'ff_pkgs_v4',
+    ord: 'ff_ords_v4',
+    cfg: 'ff_cfg_v4',
+    user: 'ff_user_v4',
+    wallet: 'ff_wallet_v4'
+  };
+
+  /** @type {PkgItem[]} */
+  const defaultPkgs = [
+    { n: '25 Diamond', p: 20 },
+    { n: '50 Diamond', p: 35 },
+    { n: '115 Diamond', p: 78 },
+    { n: '240 Diamond', p: 156 },
+    { n: 'Weekly Lite', p: 40 },
+    { n: '1X Weekly', p: 155 },
+    { n: 'Monthly', p: 770 }
+  ];
+
+  /** @type {CfgItem} */
+  const defaultCfg = { num: '01700-000000', pass: 'admin123' };
+
+  /** @type {UserProfile} */
+  const defaultUser = { name: 'Player User', phone: '01XXXXXXXXX', ffUid: '335659556' };
+
+  /**
+   * @template T
+   * @param {T} val
+   * @returns {T}
+   */
+  function cloneSafe(val) {
+    return JSON.parse(JSON.stringify(val));
+  }
+
+  /**
+   * @template T
+   * @param {string} key
+   * @param {T} fallback
+   * @returns {T}
+   */
+  function loadData(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return cloneSafe(fallback);
+      const parsed = JSON.parse(raw);
+      return parsed !== null && parsed !== undefined ? parsed : cloneSafe(fallback);
+    } catch (e) {
+      return cloneSafe(fallback);
+    }
+  }
+
+  /** @type {PkgItem[]} */
+  let pkgs = loadData(K.pkg, defaultPkgs);
+  if (!Array.isArray(pkgs) || pkgs.length === 0) pkgs = cloneSafe(defaultPkgs);
+
+  /** @type {OrderItem[]} */
+  let ords = loadData(K.ord, /** @type {OrderItem[]} */ ([]));
+  if (!Array.isArray(ords)) ords = [];
+
+  /** @type {CfgItem} */
+  let cfg = loadData(K.cfg, defaultCfg);
+  if (!cfg || typeof cfg !== 'object') cfg = cloneSafe(defaultCfg);
+  if (!cfg.pass) cfg.pass = 'admin123';
+  if (!cfg.num) cfg.num = '01700-000000';
+
+  /** @type {UserProfile} */
+  let userProfile = loadData(K.user, defaultUser);
+  if (!userProfile || typeof userProfile !== 'object') userProfile = cloneSafe(defaultUser);
+
+  /** @type {number} */
+  let walletBalance = Number(loadData(K.wallet, 0)) || 0;
+
+  /** @type {PkgItem | null} */
+  let chosen = null;
+
+  /** @param {string} id */
+  const el = (id) => document.getElementById(id);
+
+  function saveAll() {
+    try {
+      localStorage.setItem(K.pkg, JSON.stringify(pkgs));
+      localStorage.setItem(K.ord, JSON.stringify(ords));
+      localStorage.setItem(K.cfg, JSON.stringify(cfg));
+      localStorage.setItem(K.user, JSON.stringify(userProfile));
+      localStorage.setItem(K.wallet, JSON.stringify(walletBalance));
+    } catch (e) {
+      // Ignore storage quota errors
+    }
+  }
+
+  function showPage(/** @type {'store' | 'profile' | 'admin'} */ page) {
+    el('storeView').style.display = page === 'store' ? 'block' : 'none';
+    el('profileView').style.display = page === 'profile' ? 'block' : 'none';
+    el('adminView').style.display = page === 'admin' ? 'block' : 'none';
+  }
+
+  el('profileBtn').onclick = () => {
+    showPage('profile');
+    renderProfileSection('profile');
+  };
+
+  el('backFromProfileBtn').onclick = () => {
+    showPage('store');
+    renderStore();
+  };
+
+  el('backFromAdminBtn').onclick = () => {
+    showPage('profile');
+    renderProfileSection('profile');
+  };
+
+  function renderProfileSection(/** @type {'profile' | 'orders' | 'wallet' | 'addWallet' | 'support'} */ tab) {
+    const box = el('profileContentBox');
+    document.querySelectorAll('.menu-item-btn').forEach((btn) => btn.classList.remove('active'));
+
+    if (tab === 'profile') {
+      el('tabMyProfile').classList.add('active');
+      box.innerHTML = `
+        <h2 style="margin-top:0; color:var(--gold)">My Profile</h2>
+        <label for="profName">নাম</label>
+        <input type="text" id="profName" value="${userProfile.name}">
+        <label for="profPhone">মোবাইল নম্বর</label>
+        <input type="text" id="profPhone" value="${userProfile.phone}">
+        <label for="profUid">ডিফল্ট Free Fire UID</label>
+        <input type="text" id="profUid" value="${userProfile.ffUid}">
+        <button type="button" class="btn btn-gold" id="saveProfileBtn">প্রোফাইল সেভ করুন</button>
+      `;
+      el('saveProfileBtn').onclick = () => {
+        userProfile.name = /** @type {HTMLInputElement} */ (el('profName')).value.trim() || 'Player User';
+        userProfile.phone = /** @type {HTMLInputElement} */ (el('profPhone')).value.trim() || '01XXXXXXXXX';
+        userProfile.ffUid = /** @type {HTMLInputElement} */ (el('profUid')).value.trim() || '';
+        if (userProfile.ffUid) {
+          /** @type {HTMLInputElement} */ (el('playerId')).value = userProfile.ffUid;
+        }
+        saveAll();
+        alert('প্রোফাইল তথ্য সেভ হয়েছে!');
+      };
+    } else if (tab === 'orders') {
+      el('tabMyOrders').classList.add('active');
+      if (!ords.length) {
+        box.innerHTML = `<h2 style="margin-top:0; color:var(--gold)">My Orders</h2><div class="muted">এখনো কোনো অর্ডার করা হয়নি।</div>`;
+        return;
+      }
+      const listHtml = ords.map((o) => {
+        const isDone = o.st === 'Completed';
+        return `
+          <div class="row">
+            <div>
+              <div><strong>UID: ${o.uid}</strong> • ${o.pkg} (৳${o.p}) <span class="badge ${isDone ? 'completed' : ''}">${o.st}</span></div>
+              <div class="muted">bKash: ${o.snd} | TrxID: ${o.trx}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      box.innerHTML = `<h2 style="margin-top:0; color:var(--gold)">My Orders</h2>${listHtml}`;
+    } else if (tab === 'wallet') {
+      el('tabMyWallet').classList.add('active');
+      box.innerHTML = `
+        <h2 style="margin-top:0; color:var(--gold)">My Wallet</h2>
+        <div class="muted">বর্তমান ওয়ালেট ব্যালেন্স</div>
+        <div class="wallet-balance">৳${walletBalance}</div>
+        <button type="button" class="btn btn-gold" id="goAddWalletBtn">Add Wallet এ যান</button>
+      `;
+      el('goAddWalletBtn').onclick = () => renderProfileSection('addWallet');
+    } else if (tab === 'addWallet') {
+      el('tabAddWallet').classList.add('active');
+      box.innerHTML = `
+        <h2 style="margin-top:0; color:var(--gold)">Add Wallet (bKash)</h2>
+        <div class="muted">bKash নম্বর: <strong style="color:var(--gold)">${cfg.num}</strong></div>
+        <label for="addWalletAmount">টাকার পরিমাণ</label>
+        <input type="number" id="addWalletAmount" placeholder="যেমন: 100">
+        <label for="walletSender">সেন্ডার নম্বর</label>
+        <input type="text" id="walletSender" placeholder="01XXXXXXXXX">
+        <label for="walletTrx">Transaction ID (TrxID)</label>
+        <input type="text" id="walletTrx" placeholder="TrxID লিখুন">
+        <button type="button" class="btn btn-gold" id="confirmAddWalletBtn">ব্যালেন্স যুক্ত করুন</button>
+      `;
+      el('confirmAddWalletBtn').onclick = () => {
+        const amt = Number(/** @type {HTMLInputElement} */ (el('addWalletAmount')).value);
+        const snd = /** @type {HTMLInputElement} */ (el('walletSender')).value.trim();
+        const trx = /** @type {HTMLInputElement} */ (el('walletTrx')).value.trim();
+        if (Number.isNaN(amt) || amt <= 0 || !snd || !trx) {
+          alert('সঠিক পরিমাণ, সেন্ডার নম্বর ও TrxID দিন!');
+          return;
+        }
+        walletBalance += amt;
+        saveAll();
+        alert(`৳${amt} ওয়ালেটে যুক্ত হয়েছে!`);
+        renderProfileSection('wallet');
+      };
+    } else if (tab === 'support') {
+      box.innerHTML = `
+        <h2 style="margin-top:0; color:var(--gold)">Customer Support</h2>
+        <div class="muted">অর্ডার বা পেমেন্ট সংক্রান্ত যেকোনো সাহায্যের জন্য আমাদের bKash সাপোর্ট নম্বরে যোগাযোগ করুন:</div>
+        <div style="margin-top:8px; font-weight:700; color:#fff;">📞 ${cfg.num} (bKash)</div>
+      `;
+    }
+  }
+
+  el('tabMyProfile').onclick = () => renderProfileSection('profile');
+  el('tabMyOrders').onclick = () => renderProfileSection('orders');
+  el('tabMyWallet').onclick = () => renderProfileSection('wallet');
+  el('tabAddWallet').onclick = () => renderProfileSection('addWallet');
+  el('supportBtn').onclick = () => renderProfileSection('support');
+
+  el('tabAdminAccess').onclick = () => {
+    showPage('admin');
+  };
+
+  // ওয়েবসাইট রেন্ডার
+  function renderStore() {
+    el('payNumShow').textContent = cfg.num;
+
+    const uidInput = /** @type {HTMLInputElement} */ (el('playerId'));
+    if (uidInput && !uidInput.value && userProfile.ffUid) {
+      uidInput.value = userProfile.ffUid;
+    }
+
+    const grid = el('pkgGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+
+    pkgs.forEach((/** @type {PkgItem} */ item) => {
+      const b = document.createElement('button');
+      b.className = 'pkg';
+      b.type = 'button';
+      b.innerHTML = `<b>${item.n}</b><div class="price">৳${item.p}</div>`;
+      b.onclick = () => {
+        document.querySelectorAll('.pkg').forEach((x) => x.classList.remove('selected'));
+        b.classList.add('selected');
+        chosen = { n: item.n, p: item.p };
+        /** @type {HTMLInputElement} */ (el('selectedPkg')).value = `${chosen.n} - ৳${chosen.p}`;
+      };
+      grid.appendChild(b);
+    })
